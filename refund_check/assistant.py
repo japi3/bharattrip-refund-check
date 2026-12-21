@@ -509,7 +509,7 @@ DATE_PATTERNS = [
 ID_PATTERN = re.compile(r"\bRF\s*-?\s*\d+\b", re.I)
 UTR_PATTERN = re.compile(r"\bUTR\b|payment reference|transaction (?:id|reference)", re.I)
 AMOUNT_PATTERN = re.compile(
-    r"(?:₹|\brs\.?|\binr)\s*(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)", re.I)
+    r"(?:₹|\brs\.?|\binr)\s*(\d(?:[\d,]*\d)?(?:\.\d+)?)|(\d(?:[\d,]*\d)?(?:\.\d+)?)", re.I)
 
 
 def _parse_date(kind: str, groups: tuple) -> tuple[int, int, int | None] | None:

@@ -338,3 +338,8 @@ def test_groq_without_key_is_unavailable(monkeypatch):
     assert not ok and "GROQ_API_KEY" in msg
     with pytest.raises(ai.AIUnavailable):
         client.ask("t", "s", "u")
+
+
+def test_fact_check_amount_text_has_no_trailing_comma(facts_1001):
+    check = fact_check("A deduction of ₹2,300, so ₹26,800 is expected.", facts_1001)
+    assert check.ok and [f["text"] for f in check.found] == ["₹2,300", "₹26,800"]
