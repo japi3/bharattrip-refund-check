@@ -206,16 +206,31 @@ def show_message(item: dict, rec, result) -> None:
 
 # ---------- Draft from an exception row ----------
 
+# What each draftable problem means, in the words an ops user would use
+DRAFT_REASONS = {
+    "3": "Agent was told it's paid, but Finance hasn't paid it yet",
+    "4": "Ticket closed as done, but Finance declined the refund",
+    "5": "Finance has finished it, but the ticket still shows it open",
+    "6a": "Agent was quoted more than Finance will pay (a deduction applies)",
+}
+
+
 def exception_draft(result, shown: pd.DataFrame) -> None:
     eligible = shown[shown["Rule"].isin(DRAFT_RULES)]
-    with st.expander(f"✉️ Draft message to agent (rules {', '.join(DRAFT_RULES)} · "
-                     f"{eligible['Refund ID'].nunique()} refunds in this view)"):
+    n = eligible["Refund ID"].nunique()
+    title = (f"✉️ Draft a message to the agent: {n} refund{'s' if n != 1 else ''} in this view "
+             f"need{'s' if n == 1 else ''} one")
+    with st.expander(title):
         if eligible.empty:
-            st.caption("No rows for rules 3, 4, 5 or 6a in the current filter.")
+            st.caption("No refunds in the current filter need a message to the agent.")
             return
+        lines = [f"- {DRAFT_REASONS[r]}: **{eligible.loc[eligible['Rule'] == r, 'Refund ID'].nunique()}**"
+                 for r in DRAFT_RULES if (eligible["Rule"] == r).any()]
+        st.markdown(f"Showing **{n}** refund{'s' if n != 1 else ''} where the agent needs a "
+                    "correction or an update:\n" + "\n".join(lines))
         options = sorted(eligible["Refund ID"].unique())
-        labels = {rid: rid + " - " + ", ".join(
-            RULES[r][0] for r in eligible.loc[eligible["Refund ID"] == rid, "Rule"])
+        labels = {rid: rid + " - " + "; ".join(
+            DRAFT_REASONS[r] for r in eligible.loc[eligible["Refund ID"] == rid, "Rule"])
             for rid in options}
         rid = st.selectbox("Refund", options, format_func=labels.get, key="exdraft_pick")
         if not ai_status():

@@ -120,3 +120,18 @@ def test_ai_down_daily_check_still_works(monkeypatch):
     assert "Ollama is not running" in texts(at, "error")
     assert next(b for b in at.button if b.label == "Read message").disabled
     assert any(m.label == "Exception rows" and m.value == "266" for m in at.metric)
+
+
+def test_draft_panel_uses_plain_words(monkeypatch):
+    at = app_with(monkeypatch, ai.ScriptedClient())
+    labels = [e.label for e in at.expander]
+    title = next(l for l in labels if l.startswith("✉️"))
+    assert title == "✉️ Draft a message to the agent: 41 refunds in this view need one"
+    assert "rule" not in title.lower()
+    text = " ".join(m.value for m in at.markdown)
+    assert "Agent was told it's paid, but Finance hasn't paid it yet: **12**" in text
+    assert "Agent was quoted more than Finance will pay (a deduction applies): **24**" in text
+    options = at.selectbox(key="exdraft_pick").options
+    assert options[0] == ("RF-1001 - Agent was quoted more than Finance will pay "
+                          "(a deduction applies)")
+    assert not any("rule" in o.lower() for o in options)
