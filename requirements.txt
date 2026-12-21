@@ -1,0 +1,6 @@
+pandas
+openpyxl
+streamlit
+ollama
+groq
+pytest

@@ -1,0 +1,48 @@
+id,covers,agent_ok,refund_id_ok,route_ok,intent_ok,language_ok,amount_ok,agent,refund_id,route,intent,language,amount,cancel_from,cancel_to,issues,expected_outcome,outcome,expected_refund,refund,outcome_ok,auto_match_without_id,draft_status,draft_attempts,draft,draft_problems,seconds
+T01,"valid ID, English email; draft must say still processing, ₹2,300 deduction, ₹26,800 expected",True,True,True,True,True,True,Skyline Travels,RF-1001,,status_chase,english,29100.0,,,,Matched,Matched,RF-1001,RF-1001,True,False,ok,1,"Hi Skyline Travels, Finance is still processing the refund for RF-1001 and is waiting on an amount mismatch resolution. There is a ₹2,300 deduction, so the expected payout is ₹26,800. Finance will confirm the reason for this deduction. The refund is currently stuck in Finance.
+
+- BharatTrip Refunds",,9.6
+T02,"valid ID, Hinglish WhatsApp",True,True,True,True,True,True,Skyline Travels,RF-1001,,status_chase,hinglish,,,,,Matched,Matched,RF-1001,RF-1001,True,False,ok,1,"Hi Skyline Travels, Finance is still processing this refund as there's a hold due to amount mismatch. We've deducted ₹2,300 from the support amount, so expected payout is ₹26,800. Finance will confirm the reason for deduction. Please wait for Finance to resolve this.
+
+- BharatTrip Refunds",,8.0
+T03,amount dispute on a refund with a deduction,True,True,True,True,False,True,Peak Journeys,RF-1023,,amount_dispute,hinglish,11400.0,,,,Matched,Matched,RF-1023,RF-1023,True,False,ok,1,"Hi Peak Journeys, We processed ₹11,400 on 15 May 2026 as per your ticket RF-1023. There's a ₹1,500 deduction, so expected payout is ₹11,400. Finance will confirm the reason.
+
+- BharatTrip Refunds",,7.8
+T04,"amount dispute, Hinglish, ID without dash",True,True,True,True,True,True,Peak Journeys,RF-1023,,amount_dispute,hinglish,1500.0,,,,Matched,Matched,RF-1023,RF-1023,True,False,ok,1,"Hi Peak Journeys, RF-1023 was paid ₹11,400 on 15 May 2026. There's a ₹1,500 deduction, so expected payout is ₹11,400 (Finance will confirm the reason). Note: Agent paid less than quoted (after payout).
+
+- BharatTrip Refunds",,7.7
+T05,decline question,True,True,True,False,True,True,Kaveri Tours,RF-1054,,status_chase,english,,,,,Matched,Matched,RF-1054,RF-1054,True,False,ok,1,"Hi Kaveri Tours, We see that refund RF-1054 was declined by Finance with the remark 'outside cancellation window'. The team will share the exact reason for the decline shortly.
+
+- BharatTrip Refunds",,6.4
+T06,"decline question, Hinglish",True,True,True,True,True,True,GoFly Holidays,RF-1619,,decline_query,hinglish,,,,,Matched,Matched,RF-1619,RF-1619,True,False,ok,1,"Hi GoFly Holidays, We see that finance declined your RF-1619 refund request. We'll share the exact reason shortly.
+
+- BharatTrip Refunds",,5.9
+T07,ID not in either tracker,True,True,True,True,True,True,Peak Journeys,RF-1099,DEL-DXB,status_chase,english,,,,,Needs review,Needs review,,,True,False,,0,,,3.8
+T08,"brief's message as given, with its RF-1098 note: ID not in data",True,True,True,True,True,True,Nomad Travel,RF-1098,BLR-MAA,status_chase,hinglish,,2026-05-27,2026-05-27,,Needs review,Needs review,,,True,False,,0,,,4.5
+T09,"brief message 1: no ID, 0 candidates; must not match RF-1023 or RF-1145",True,True,True,True,True,True,Peak Journeys,,DEL-DXB,new_request,english,,2026-06-01,,cancel_date_to 07 Jun 2026 is after the message date. Ignored.,Suggested: new request,Suggested: new request,,,True,False,ok,1,"Hi Peak Journeys, We've confirmed your new refund request for DEL-DXB is logged under ticket ID RF-1861. This request is now being sent to Finance for processing. You'll receive an update shortly.
+
+- BharatTrip Refunds",,7.9
+T10,"brief message 2: no ID, 0 candidates; must not match RF-1539",True,True,True,True,True,True,Nomad Travel,,BLR-MAA,status_chase,hinglish,,,,,Suggested: new request,Suggested: new request,,,True,False,ok,1,"Hi Nomad Travel, We have confirmed your new refund request for BLR-MAA under ticket RF-1861. It's been logged and is being sent to Finance for processing. We'll update you once it's done.
+
+- BharatTrip Refunds",,7.1
+T11,"brief message 3: internal note, not an agent",True,True,True,True,True,True,,,,status_chase,english,,,,,Needs review,Needs review,,,True,False,,0,,,3.4
+T12,"no ID, 1 candidate",True,True,True,True,True,True,Nomad Travel,,BLR-MAA,status_chase,english,,,,,Suggested match,Suggested match,RF-1539,RF-1539,True,False,ok,1,"Hi Nomad Travel, The refund for ticket RF-1539 (BLR-MAA) was paid ₹6,100.00 on 28 Apr 2026. It has been processed and settled.
+
+- BharatTrip Refunds",,6.5
+T13,"no ID, 3 candidates",True,True,True,True,False,True,Peak Journeys,,DEL-DXB,status_chase,hinglish,,2026-05-01,2026-05-07,,Needs review,Needs review,RF-1023|RF-1039|RF-1805,RF-1023|RF-1039|RF-1805,True,False,,0,,,4.0
+T14,"route missing, English",True,True,True,True,False,True,Wander Agency,,,status_chase,hinglish,,2026-05-27,2026-05-27,,Needs review,Needs review,,,True,False,,0,,,4.3
+T15,"route missing, Hinglish",True,True,True,True,True,True,GoFly Holidays,,,status_chase,hinglish,,,,,Needs review,Needs review,,,True,False,,0,,,3.5
+T16,"no ID, 1 candidate, Hinglish, route without dash",True,True,True,True,True,True,Anand Travels,,BLR-MAA,status_chase,hinglish,,,,,Suggested match,Suggested match,RF-1438,RF-1438,True,False,ok,1,"Hi Anand, Your RF-1438 BLR-MAA booking refund of ₹9,300 has been processed on 29 Mar 2026 and paid to wallet.
+
+- BharatTrip Refunds",,6.5
+T17,"no ID, 2 candidates",True,True,True,True,False,True,Anand Travels,,DEL-BOM,status_chase,hinglish,,,,,Needs review,Needs review,RF-1583|RF-1692,RF-1583|RF-1692,True,False,,0,,,3.7
+T18,new request with amount,True,True,True,True,True,True,Orbit Travels,,GOI-BOM,new_request,english,8500.0,,,,Suggested: new request,Suggested: new request,,,True,False,ok,1,"Hi Orbit Travels, We have confirmed your new refund request for GOI-BOM is logged under ticket ID RF-1861. This request is now being sent to Finance for processing. Thank you for your cooperation.
+
+- BharatTrip Refunds",,6.7
+T19,ID belongs to a different agent,True,True,True,True,True,True,Nomad Travel,RF-1001,,status_chase,hinglish,,,,,Needs review,Needs review,RF-1001,RF-1001,True,False,,0,,,3.3
+T20,"agent only in signature, ID in lower case",True,True,True,True,False,True,Skyline Travels,RF-1148,,status_chase,hinglish,,,,,Matched,Matched,RF-1148,RF-1148,True,False,ok,1,"Hi Skyline Travels, We confirm ₹16,500 was paid on 06 Jun 2026 for ticket RF-1148. The refund is processed and transferred as per finance remarks.
+
+- BharatTrip Refunds",,6.5
+T21,"told paid, not paid (rule 3)",True,True,True,True,True,True,BlueJet Tours,RF-1010,,status_chase,english,,,,,Matched,Matched,RF-1010,RF-1010,True,False,ok,1,"Hi BlueJet Tours, Finance is still processing the refund for RF-1010 as it's awaiting approval. We'll update you once the payment is confirmed.
+
+- BharatTrip Refunds",,6.2

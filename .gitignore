@@ -1,0 +1,14 @@
+# secrets - never commit
+.streamlit/secrets.toml
+.env
+# local environment and generated files
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store
+logs/
+output/
+.claude/
+# the write-up is submitted separately
+writeup/
