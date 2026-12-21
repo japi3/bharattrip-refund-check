@@ -28,6 +28,13 @@ def secret(name: str) -> str | None:
     """
     if os.environ.get(name):
         return os.environ[name]
+    try:  # Streamlit Cloud keeps Secrets where only st.secrets can see them
+        import streamlit as st
+        value = st.secrets.get(name)
+        if value:
+            return str(value)
+    except Exception:  # no Streamlit, or no secrets configured anywhere
+        pass
     path = PROJECT_ROOT / ".streamlit" / "secrets.toml"
     if path.exists():
         import tomllib
