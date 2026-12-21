@@ -5,7 +5,6 @@ Kept apart from app.py so the daily-check page stays simple. Nothing here sends 
 from __future__ import annotations
 
 import json
-import os
 from datetime import date, datetime, timezone
 
 import pandas as pd
@@ -34,12 +33,10 @@ def client() -> ai.AIClient:
 
 
 def ai_status() -> bool:
+    """Says nothing when the AI works; shows a red message only when it can't be used."""
     ok, msg = client().available()
-    if ok and os.environ.get("REFUND_HOSTED") and config.AI_BACKEND == "ollama":
-        msg += (" This hosted copy runs it on a free CPU server, so each AI step can take up to "
-                "a minute.")
-    (st.caption if ok else st.error)(("🟢 " if ok else "") + msg +
-                                     ("" if ok else " The daily check still works without it."))
+    if not ok:
+        st.error(msg + " The daily check still works without it.")
     return ok
 
 

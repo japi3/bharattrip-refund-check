@@ -135,3 +135,10 @@ def test_draft_panel_uses_plain_words(monkeypatch):
     assert options[0] == ("RF-1001 - Agent was quoted more than Finance will pay "
                           "(a deduction applies)")
     assert not any("rule" in o.lower() for o in options)
+
+
+def test_no_status_line_when_ai_works(monkeypatch):
+    at = app_with(monkeypatch, ai.ScriptedClient())
+    captions = " ".join(c.value for c in at.caption)
+    assert "is ready" not in captions and "free tier" not in captions
+    assert len(at.error) == 0
