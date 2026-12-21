@@ -41,8 +41,6 @@ snapshot = right.date_input(
     "Count days up to", value=config.SNAPSHOT_DATE.date(), key="snapshot", format="DD/MM/YYYY",
     help="'Days open' and waiting periods are counted to this date. Use today's date for "
          "live data; the sample file is a snapshot from 30 Jun 2026.")
-if uploaded is None:
-    left.caption(f"No file uploaded - the sample file ({config.DATA_FILE.name}) will be used.")
 
 if uploaded is not None:
     data, name = uploaded.getvalue(), uploaded.name
@@ -67,7 +65,7 @@ if "error" in st.session_state and current == st.session_state.get("ran_with"):
 
 result: CheckResult | None = st.session_state.get("result")
 if result is None:
-    st.info("Upload the trackers (or use the sample file) and press **Run check**.")
+    st.info("Upload the trackers and press **Run check**.")
     st.stop()
 
 # Warn if the inputs on screen are not the ones the results came from

@@ -57,7 +57,7 @@ def test_first_load_asks_to_run():
     at = fresh()
     assert "press **Run check**" in at.info[0].value
     assert len(at.dataframe) == 0 and len(at.error) == 0
-    assert "sample file" in captions(at)
+    assert "sample file" not in captions(at)  # no sample-file wording on the page
 
 
 def test_run_on_sample_shows_results(ran):
